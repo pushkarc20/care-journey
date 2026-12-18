@@ -1,0 +1,38 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m unittest discover -s tests -v
+
+  journey:
+    # The real thing: HAPI FHIR, CareSignal, the prior-auth checker and the EOB Explainer,
+    # each at its pinned commit, sharing Maya's record.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Maya's journey
+        run: docker compose up --build --abort-on-container-exit --exit-code-from journey
+      - name: Check the outcome
+        run: |
+          python3 - <<'PY'
+          import json
+          r = json.load(open("out/journey.json"))
+          assert r["store"].startswith("FHIR server"), r["store"]
+          assert r["prior_auth"]["headline"].startswith("1 item needs attention"), r["prior_auth"]["headline"]
+          assert r["triage"]["level"] == "red", r["triage"]
+          assert "87040" in r["claim"]["explanation"]
+          assert r["record"]["Task"] >= 1 and r["record"]["QuestionnaireResponse"] >= 2
+          print("Journey OK:", r["record"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: journey-report
+          path: out/

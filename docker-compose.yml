@@ -1,0 +1,21 @@
+# Maya's journey: a FHIR server, CareSignal, and a one-shot runner that drives
+# the prior-auth checker and the EOB Explainer. Every app is pinned to a commit.
+#   docker compose up --build
+# Then open http://localhost:8000 (CareSignal) and ./out/journey.html.
+services:
+  hapi:
+    image: hapiproject/hapi:v9.0.0-1
+    ports: ["8080:8080"]
+
+  caresignal:
+    build: https://github.com/pushkarc20/caresignal.git#0bd49d7eb21f3cd9086016392e9626874af8a61c
+    ports: ["8000:8000"]
+
+  journey:
+    build:
+      context: .
+      args:
+        PA_REF: 73b48323d0177c970729cc2d22186736a58ea144
+        EOB_REF: cb6f31e02e9da4ca97a864aa21f1db6476cf9748
+    depends_on: [hapi, caresignal]
+    volumes: ["./out:/out"]

@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Maya's care journey</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#151a30,#eef0f7);--mute:light-dark(#5a6078,#a7adc4);
+--bg:light-dark(#fff,#0f1428);--card:light-dark(#f6f7fb,#171d38);--line:light-dark(#e3e5ee,#2a3150);
+--red:#e5402f;--grn:#12857a;--amb:#d9730d;--hero:#1f2a5a}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:var(--hero);color:#fff;padding:40px max(5vw,16px)}
+header p{color:#d6dbf2;max-width:70ch}
+main{max-width:1000px;margin:0 auto;padding:24px max(5vw,16px) 60px}
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,40px)}h2{margin:36px 0 10px}
+.step{background:var(--card);border-radius:16px;padding:18px 22px;margin:14px 0}
+.app{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute)}
+.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-weight:700;font-size:13px;color:#fff}
+.red{background:var(--red)}.met{color:var(--grn);font-weight:600}.att{color:var(--amb);font-weight:600}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+code{font-size:14px}.wb{font-size:14px;color:var(--mute)}
+</style></head><body>
+<header><h1>Maya's care journey</h1>
+<p>One fictional patient, one shared FHIR record, three separate apps. Run on 2026-12-18. Record held in: FHIR server at http://localhost:8080/fhir.</p></header>
+<main>
+<h2>1. Getting her CPAP approved</h2>
+<div class="step"><div class="app">Prior-auth checker · reads the record</div>
+<p>SHP-PA-CPAP-001 v0.1.1, as of 2026-08-05. <b>1 item needs attention before this request is submitted.</b></p>
+<table><thead><tr><th>Item</th><th>Status</th><th>Requirement</th></tr></thead><tbody><tr><td>C1</td><td class="met">Met</td><td>Active coverage with Synthetic Health Plan on the as-of date.</td></tr><tr><td>C2</td><td class="met">Met</td><td>An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).</td></tr><tr><td>C3</td><td class="met">Met</td><td>An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.</td></tr><tr><td>C4</td><td class="met">Met</td><td>An in-person ambulatory evaluation in the past 180 days.</td></tr><tr><td>C5</td><td class="met">Met</td><td>The patient is 18 or older on the as-of date.</td></tr><tr><td>C6</td><td class="att">Attestation required</td><td>Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.</td></tr></tbody></table>
+<p class="wb">Written back: <code>QuestionnaireResponse/maya-cpap-prior-auth</code></p></div>
+
+<h2>2. A fever on chemotherapy day 10</h2>
+<div class="step"><div class="app">CareSignal · imports from the record, writes back</div>
+<p>Maya R., 58, Breast cancer, AC chemotherapy, cycle 3. The cycle day comes from her CarePlan, not from her.</p>
+<p>She checks in from home. <span class="pill red">RED</span> (rules v1.0.0)</p>
+<ul><li>Fever 38.4 °C on chemo day 10: possible neutropenic fever</li><li>Tiredness: It limits my daily activities</li></ul>
+<p>A nurse must call by 2026-12-18T08:49:52+00:00.</p>
+<p class="wb">Written back: <code>QuestionnaireResponse/caresignal-qr-7</code>, <code>Task/caresignal-task-7</code></p></div>
+
+<h2>3. The bill for the emergency visit</h2>
+<div class="step"><div class="app">EOB Explainer · reads the EOB from the record</div>
+<p>The emergency encounter and the plan's EOB (4 lines) join the record. The explainer runs in its built-in mode, so nothing leaves the machine.</p>
+<pre>WHAT HAPPENED
+This is a summary of one professional claim with 4 line items. The provider listed is Synthetic Emergency Physicians. In short: the plan reports a payment of $580.00, and the EOB says you owe $145.00.
+
+THE MONEY
+  Billed by the provider: $1,270.00
+      The amount the provider charged.
+  Allowed amount: $725.00
+      The amount the plan treats as eligible for payment.
+  Paid by your plan: $580.00
+      The payment the plan reports.
+  Your responsibility: $145.00
+      The amount the plan reports as your responsibility.
+
+WORTH ASKING ABOUT
+  - Service code 87040 on Dec 18, 2026 appears 2 times at $120.00 each, after any reversals are netted out (line items 3, 4).
+      Question to ask: Can you tell me whether these were separate services or a repeated entry, and how each line was processed?
+
+NEXT STEPS
+If anything is unclear, contact your insurer or the provider&#x27;s billing office and ask about the items above.
+
+This explanation was generated from the data in your EOB. It is not medical, legal, or billing advice, and it does not say whether any bill is accurate. For questions about your bill, contact your insurer or the provider&#x27;s billing office.</pre></div>
+
+<h2>The shared record at the end</h2>
+<table><thead><tr><th>Resource</th><th>Count</th></tr></thead><tbody><tr><td>CarePlan</td><td>3</td></tr><tr><td>Condition</td><td>2</td></tr><tr><td>Coverage</td><td>1</td></tr><tr><td>Encounter</td><td>2</td></tr><tr><td>ExplanationOfBenefit</td><td>1</td></tr><tr><td>Observation</td><td>1</td></tr><tr><td>Patient</td><td>1</td></tr><tr><td>QuestionnaireResponse</td><td>2</td></tr><tr><td>Task</td><td>1</td></tr></tbody></table>
+<p class="wb">Every patient, value and organisation here is fictional. Not medical, billing or legal advice.</p>
+</main></body></html>
