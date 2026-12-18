@@ -25,7 +25,7 @@ sequenceDiagram
     CS->>R: QuestionnaireResponse (her check-in) + Task (stat, call within 1 h)
     Note over R: Emergency visit and the plan's EOB are added
     R->>EOB: ExplanationOfBenefit (CARIN Blue Button)
-    Note over EOB: $145 owed; two blood cultures<br/>flagged as a question, not an error
+    Note over EOB: $145 owed, and two blood cultures<br/>flagged as a question, not an error
 ```
 
 | Moment | App | Reads from the record | Writes back | What it shows |
