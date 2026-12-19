@@ -1,0 +1,203 @@
+{
+  "today": "2026-12-19",
+  "store": "FHIR server at http://localhost:8080/fhir",
+  "patient": {
+    "key": "sam",
+    "name": "Sam Okafor",
+    "given": "Sam",
+    "story": {
+      "treatment": "radiotherapy",
+      "visit": "urgent-care visit",
+      "pa": "Prior authorization for CPAP, before the sleep study"
+    }
+  },
+  "prior_auth": {
+    "as_of": "2026-08-06",
+    "policy": "SHP-PA-CPAP-001 v0.1.1",
+    "headline": "2 items need attention before this request is submitted.",
+    "items": [
+      {
+        "id": "C1",
+        "status": "met",
+        "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+        "explanation": "The record contains qualifying documentation.",
+        "evidence": [
+          "Coverage/sam-coverage"
+        ]
+      },
+      {
+        "id": "C2",
+        "status": "met",
+        "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+        "explanation": "The record contains qualifying documentation.",
+        "evidence": [
+          "Condition/sam-osa"
+        ]
+      },
+      {
+        "id": "C3",
+        "status": "missing",
+        "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+        "explanation": "No relevant entry was found in the record.",
+        "evidence": []
+      },
+      {
+        "id": "C4",
+        "status": "met",
+        "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+        "explanation": "The record contains qualifying documentation.",
+        "evidence": [
+          "Encounter/sam-sleep-visit"
+        ]
+      },
+      {
+        "id": "C5",
+        "status": "met",
+        "requirement": "The patient is 18 or older on the as-of date.",
+        "explanation": "The record contains qualifying documentation.",
+        "evidence": [
+          "Patient/sam-okafor"
+        ]
+      },
+      {
+        "id": "C6",
+        "status": "attestation_required",
+        "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+        "explanation": "This cannot be answered from the record; the ordering clinician must attest to it.",
+        "evidence": []
+      }
+    ],
+    "written_back": "QuestionnaireResponse/sam-cpap-prior-auth"
+  },
+  "triage": {
+    "patient": {
+      "id": "sam-okafor",
+      "name": "Sam O.",
+      "age": 65,
+      "diagnosis": "Head and neck cancer",
+      "plan": "Radiotherapy to the larynx, 6 weeks",
+      "treatment": "radiotherapy",
+      "cycle_day": 19
+    },
+    "answers": {
+      "fever": 38.2
+    },
+    "level": "amber",
+    "findings": [
+      "Fever 38.2 \u00b0C during radiotherapy"
+    ],
+    "respond_by": "2026-12-19T23:02:50+00:00",
+    "rules_version": "1.0.0",
+    "report_id": 17,
+    "written_back": [
+      "QuestionnaireResponse/caresignal-qr-17",
+      "Task/caresignal-task-17"
+    ],
+    "caresignal": "http://localhost:8765"
+  },
+  "claim": {
+    "eob": "ExplanationOfBenefit/sam-eob",
+    "explanation": "WHAT HAPPENED\nThis is a summary of one professional claim with 3 line items. The provider listed is Synthetic Urgent Care. In short: the plan reports a payment of $40.00, and the EOB says you owe $350.00.\n\nTHE MONEY\n  Billed by the provider: $530.00\n      The amount the provider charged.\n  Allowed amount: $390.00\n      The amount the plan treats as eligible for payment.\n  Paid by your plan: $40.00\n      The payment the plan reports.\n  Your responsibility: $350.00\n      The amount the plan reports as your responsibility.\n\nWORTH ASKING ABOUT\n  - The insurer marked $190.00 as not covered. This appears on line item(s) 3.\n      Question to ask: Can you tell me why this amount was marked as not covered, and whether I can ask for it to be reviewed?\n  - Excluding the $190.00 marked as not covered, your responsibility is $160.00, about 80% of the $200.00 allowed amount. The EOB itemizes $150.00 deductible, $10.00 coinsurance.\n      Question to ask: Can you confirm how much of my deductible and out-of-pocket limit has been used so far?\n\nNEXT STEPS\nIf anything is unclear, contact your insurer or the provider's billing office and ask about the items above.\n\nThis explanation was generated from the data in your EOB. It is not medical, legal, or billing advice, and it does not say whether any bill is accurate. For questions about your bill, contact your insurer or the provider's billing office.",
+    "lines": 3,
+    "visit": "urgent-care visit",
+    "owed": 350.0
+  },
+  "record": {
+    "CarePlan": 1,
+    "Condition": 2,
+    "Coverage": 1,
+    "Encounter": 2,
+    "ExplanationOfBenefit": 1,
+    "Patient": 1,
+    "QuestionnaireResponse": 2,
+    "Task": 1
+  },
+  "timeline": [
+    {
+      "date": "2025-11-14",
+      "day": -400,
+      "what": "Coverage with Synthetic Health Plan starts",
+      "ref": "Coverage/sam-coverage",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-08-01",
+      "day": -140,
+      "what": "Diagnosis recorded: ICD-10-CM G47.33",
+      "ref": "Condition/sam-osa",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-08-01",
+      "day": -140,
+      "what": "Clinic visit",
+      "ref": "Encounter/sam-sleep-visit",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-08-06",
+      "day": -135,
+      "what": "Prior-auth questionnaire pre-filled from the record",
+      "ref": "QuestionnaireResponse/sam-cpap-prior-auth",
+      "source": "pa-requirements-checker",
+      "writer": "Prior-auth checker"
+    },
+    {
+      "date": "2026-09-30",
+      "day": -80,
+      "what": "Diagnosis recorded: ICD-10-CM C32.9",
+      "ref": "Condition/sam-cancer",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-12-01",
+      "day": -18,
+      "what": "Radiotherapy to the larynx, 6 weeks starts (active)",
+      "ref": "CarePlan/sam-plan-1",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 0,
+      "what": "Symptom check-in, graded AMBER",
+      "ref": "QuestionnaireResponse/caresignal-qr-17",
+      "source": "caresignal",
+      "writer": "CareSignal"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 0,
+      "what": "Nurse call-back task, priority urgent",
+      "ref": "Task/caresignal-task-17",
+      "source": "caresignal",
+      "writer": "CareSignal"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 0,
+      "what": "Same-day visit for fever (R50.9)",
+      "ref": "Encounter/sam-visit",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 0,
+      "what": "Plan's EOB: 3 lines, $350.00 owed",
+      "ref": "ExplanationOfBenefit/sam-eob",
+      "source": "care-journey/health-plan",
+      "writer": "Health plan (synthetic claim)"
+    }
+  ],
+  "writers": {
+    "Clinic EHR (synthetic history)": 7,
+    "CareSignal": 2,
+    "Prior-auth checker": 1,
+    "Health plan (synthetic claim)": 1
+  }
+}

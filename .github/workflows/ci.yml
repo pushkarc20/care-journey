@@ -12,24 +12,34 @@ jobs:
 
   journey:
     # The real thing: HAPI FHIR, CareSignal, the prior-auth checker and the EOB Explainer,
-    # each at its pinned commit, sharing Maya's record.
+    # each at its pinned commit, sharing each patient's record.
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Run Maya's journey
+      - name: Run both journeys
         run: docker compose up --build --abort-on-container-exit --exit-code-from journey
       - name: Check the outcome
         run: |
           python3 - <<'PY'
           import json
-          r = json.load(open("out/journey.json"))
-          assert r["store"].startswith("FHIR server"), r["store"]
-          assert r["prior_auth"]["headline"].startswith("1 item needs attention"), r["prior_auth"]["headline"]
-          assert r["triage"]["level"] == "red", r["triage"]
-          assert "87040" in r["claim"]["explanation"]
-          assert r["record"]["Task"] >= 1 and r["record"]["QuestionnaireResponse"] >= 2
-          print("Journey OK:", r["record"])
+          for key in ("maya", "sam"):
+              r = json.load(open(f"out/{key}/journey.json"))
+              assert r["store"].startswith("FHIR server"), r["store"]
+              assert r["record"]["Task"] >= 1 and r["record"]["QuestionnaireResponse"] >= 2, r["record"]
+              # every resource came back from HAPI with the app that wrote it
+              assert set(r["writers"]) == {"Clinic EHR (synthetic history)", "Prior-auth checker",
+                                           "CareSignal", "Health plan (synthetic claim)"}, r["writers"]
+          maya = json.load(open("out/maya/journey.json"))
+          assert maya["prior_auth"]["headline"].startswith("1 item needs attention"), maya["prior_auth"]["headline"]
+          assert maya["triage"]["level"] == "red", maya["triage"]
+          assert "87040" in maya["claim"]["explanation"]
+          sam = json.load(open("out/sam/journey.json"))
+          assert sam["prior_auth"]["headline"].startswith("2 items need attention"), sam["prior_auth"]["headline"]
+          assert {i["id"]: i["status"] for i in sam["prior_auth"]["items"]}["C3"] == "missing"
+          assert sam["triage"]["level"] == "amber", sam["triage"]
+          assert "not covered" in sam["claim"]["explanation"] and sam["claim"]["owed"] == 350.0
+          print("Journeys OK:", maya["writers"], sam["writers"])
           PY
       - uses: actions/upload-artifact@v4
         if: always()

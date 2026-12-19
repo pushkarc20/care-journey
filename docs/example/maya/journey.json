@@ -1,0 +1,232 @@
+{
+  "today": "2026-12-19",
+  "store": "FHIR server at http://localhost:8080/fhir",
+  "patient": {
+    "key": "maya",
+    "name": "Maya Rao",
+    "given": "Maya",
+    "story": {
+      "treatment": "chemotherapy",
+      "visit": "emergency visit",
+      "pa": "Prior authorization for her CPAP"
+    }
+  },
+  "prior_auth": {
+    "as_of": "2026-08-06",
+    "policy": "SHP-PA-CPAP-001 v0.1.1",
+    "headline": "1 item needs attention before this request is submitted.",
+    "items": [
+      {
+        "id": "C1",
+        "status": "met",
+        "requirement": "Active coverage with Synthetic Health Plan on the as-of date.",
+        "explanation": "The record contains qualifying documentation.",
+        "evidence": [
+          "Coverage/maya-coverage"
+        ]
+      },
+      {
+        "id": "C2",
+        "status": "met",
+        "requirement": "An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).",
+        "explanation": "The record contains qualifying documentation.",
+        "evidence": [
+          "Condition/maya-osa"
+        ]
+      },
+      {
+        "id": "C3",
+        "status": "met",
+        "requirement": "An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.",
+        "explanation": "The record contains qualifying documentation.",
+        "evidence": [
+          "Observation/maya-ahi"
+        ]
+      },
+      {
+        "id": "C4",
+        "status": "met",
+        "requirement": "An in-person ambulatory evaluation in the past 180 days.",
+        "explanation": "The record contains qualifying documentation.",
+        "evidence": [
+          "Encounter/maya-sleep-visit"
+        ]
+      },
+      {
+        "id": "C5",
+        "status": "met",
+        "requirement": "The patient is 18 or older on the as-of date.",
+        "explanation": "The record contains qualifying documentation.",
+        "evidence": [
+          "Patient/maya-rao"
+        ]
+      },
+      {
+        "id": "C6",
+        "status": "attestation_required",
+        "requirement": "Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.",
+        "explanation": "This cannot be answered from the record; the ordering clinician must attest to it.",
+        "evidence": []
+      }
+    ],
+    "written_back": "QuestionnaireResponse/maya-cpap-prior-auth"
+  },
+  "triage": {
+    "patient": {
+      "id": "maya-rao",
+      "name": "Maya R.",
+      "age": 58,
+      "diagnosis": "Breast cancer",
+      "plan": "AC chemotherapy, cycle 3",
+      "treatment": "chemo",
+      "cycle_day": 10
+    },
+    "answers": {
+      "fever": 38.4,
+      "fatigue": 1
+    },
+    "level": "red",
+    "findings": [
+      "Fever 38.4 \u00b0C on chemo day 10: possible neutropenic fever",
+      "Tiredness: It limits my daily activities"
+    ],
+    "respond_by": "2026-12-19T16:02:48+00:00",
+    "rules_version": "1.0.0",
+    "report_id": 16,
+    "written_back": [
+      "QuestionnaireResponse/caresignal-qr-16",
+      "Task/caresignal-task-16"
+    ],
+    "caresignal": "http://localhost:8765"
+  },
+  "claim": {
+    "eob": "ExplanationOfBenefit/maya-eob",
+    "explanation": "WHAT HAPPENED\nThis is a summary of one professional claim with 4 line items. The provider listed is Synthetic Emergency Physicians. In short: the plan reports a payment of $580.00, and the EOB says you owe $145.00.\n\nTHE MONEY\n  Billed by the provider: $1,270.00\n      The amount the provider charged.\n  Allowed amount: $725.00\n      The amount the plan treats as eligible for payment.\n  Paid by your plan: $580.00\n      The payment the plan reports.\n  Your responsibility: $145.00\n      The amount the plan reports as your responsibility.\n\nWORTH ASKING ABOUT\n  - Service code 87040 on Dec 19, 2026 appears 2 times at $120.00 each, after any reversals are netted out (line items 3, 4).\n      Question to ask: Can you tell me whether these were separate services or a repeated entry, and how each line was processed?\n\nNEXT STEPS\nIf anything is unclear, contact your insurer or the provider's billing office and ask about the items above.\n\nThis explanation was generated from the data in your EOB. It is not medical, legal, or billing advice, and it does not say whether any bill is accurate. For questions about your bill, contact your insurer or the provider's billing office.",
+    "lines": 4,
+    "visit": "emergency visit",
+    "owed": 145.0
+  },
+  "record": {
+    "CarePlan": 3,
+    "Condition": 2,
+    "Coverage": 1,
+    "Encounter": 2,
+    "ExplanationOfBenefit": 1,
+    "Observation": 1,
+    "Patient": 1,
+    "QuestionnaireResponse": 2,
+    "Task": 1
+  },
+  "timeline": [
+    {
+      "date": "2025-11-14",
+      "day": -400,
+      "what": "Coverage with Synthetic Health Plan starts",
+      "ref": "Coverage/maya-coverage",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-07-22",
+      "day": -150,
+      "what": "Diagnosis recorded: ICD-10-CM G47.33",
+      "ref": "Condition/maya-osa",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-07-22",
+      "day": -150,
+      "what": "Sleep study: AHI 24 events/h",
+      "ref": "Observation/maya-ahi",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-08-01",
+      "day": -140,
+      "what": "Clinic visit",
+      "ref": "Encounter/maya-sleep-visit",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-08-06",
+      "day": -135,
+      "what": "Prior-auth questionnaire pre-filled from the record",
+      "ref": "QuestionnaireResponse/maya-cpap-prior-auth",
+      "source": "pa-requirements-checker",
+      "writer": "Prior-auth checker"
+    },
+    {
+      "date": "2026-09-30",
+      "day": -80,
+      "what": "Diagnosis recorded: ICD-10-CM C50.911",
+      "ref": "Condition/maya-cancer",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-10-29",
+      "day": -51,
+      "what": "AC chemotherapy, cycle 1 starts (completed)",
+      "ref": "CarePlan/maya-plan-1",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-11-19",
+      "day": -30,
+      "what": "AC chemotherapy, cycle 2 starts (completed)",
+      "ref": "CarePlan/maya-plan-2",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-12-10",
+      "day": -9,
+      "what": "AC chemotherapy, cycle 3 starts (active)",
+      "ref": "CarePlan/maya-plan-3",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 0,
+      "what": "Symptom check-in, graded RED",
+      "ref": "QuestionnaireResponse/caresignal-qr-16",
+      "source": "caresignal",
+      "writer": "CareSignal"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 0,
+      "what": "Nurse call-back task, priority stat",
+      "ref": "Task/caresignal-task-16",
+      "source": "caresignal",
+      "writer": "CareSignal"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 0,
+      "what": "Emergency visit for fever (R50.9)",
+      "ref": "Encounter/maya-visit",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 0,
+      "what": "Plan's EOB: 4 lines, $145.00 owed",
+      "ref": "ExplanationOfBenefit/maya-eob",
+      "source": "care-journey/health-plan",
+      "writer": "Health plan (synthetic claim)"
+    }
+  ],
+  "writers": {
+    "Clinic EHR (synthetic history)": 10,
+    "CareSignal": 2,
+    "Prior-auth checker": 1,
+    "Health plan (synthetic claim)": 1
+  }
+}

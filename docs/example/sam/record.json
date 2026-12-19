@@ -11,48 +11,50 @@
   },
   "entry": [
     {
-      "fullUrl": "Patient/maya-rao",
+      "fullUrl": "Patient/sam-okafor",
       "resource": {
         "resourceType": "Patient",
-        "id": "maya-rao",
+        "id": "sam-okafor",
         "meta": {
           "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:51.572+00:00"
+          "lastUpdated": "2026-12-19T15:02:50.481+00:00",
+          "source": "https://github.com/pushkarc20/care-journey/clinic-ehr"
         },
         "identifier": [
           {
             "system": "https://github.com/pushkarc20/care-journey/mrn",
-            "value": "SYN-MAYA-0001"
+            "value": "SYN-SAM-0002"
           }
         ],
         "name": [
           {
-            "family": "Rao",
+            "family": "Okafor",
             "given": [
-              "Maya"
+              "Sam"
             ]
           }
         ],
-        "gender": "female",
-        "birthDate": "1968-03-14"
+        "gender": "male",
+        "birthDate": "1961-09-02"
       }
     },
     {
-      "fullUrl": "Coverage/maya-coverage",
+      "fullUrl": "Coverage/sam-coverage",
       "resource": {
         "resourceType": "Coverage",
-        "id": "maya-coverage",
+        "id": "sam-coverage",
         "meta": {
           "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:51.572+00:00"
+          "lastUpdated": "2026-12-19T15:02:50.481+00:00",
+          "source": "https://github.com/pushkarc20/care-journey/clinic-ehr"
         },
         "status": "active",
         "beneficiary": {
-          "reference": "Patient/maya-rao"
+          "reference": "Patient/sam-okafor"
         },
         "period": {
-          "start": "2025-11-13",
-          "end": "2027-07-06"
+          "start": "2025-11-14",
+          "end": "2027-07-07"
         },
         "payor": [
           {
@@ -66,13 +68,14 @@
       }
     },
     {
-      "fullUrl": "Condition/maya-osa",
+      "fullUrl": "Condition/sam-osa",
       "resource": {
         "resourceType": "Condition",
-        "id": "maya-osa",
+        "id": "sam-osa",
         "meta": {
           "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:51.572+00:00"
+          "lastUpdated": "2026-12-19T15:02:50.481+00:00",
+          "source": "https://github.com/pushkarc20/care-journey/clinic-ehr"
         },
         "clinicalStatus": {
           "coding": [
@@ -109,59 +112,20 @@
           ]
         },
         "subject": {
-          "reference": "Patient/maya-rao"
+          "reference": "Patient/sam-okafor"
         },
-        "onsetDateTime": "2026-07-21"
+        "onsetDateTime": "2026-08-01"
       }
     },
     {
-      "fullUrl": "Observation/maya-ahi",
-      "resource": {
-        "resourceType": "Observation",
-        "id": "maya-ahi",
-        "meta": {
-          "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:51.572+00:00"
-        },
-        "status": "final",
-        "category": [
-          {
-            "coding": [
-              {
-                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
-                "code": "procedure"
-              }
-            ]
-          }
-        ],
-        "code": {
-          "coding": [
-            {
-              "system": "http://loinc.org",
-              "code": "90563-8"
-            }
-          ]
-        },
-        "subject": {
-          "reference": "Patient/maya-rao"
-        },
-        "effectiveDateTime": "2026-07-21T22:30:00Z",
-        "valueQuantity": {
-          "value": 24.0,
-          "unit": "events/h",
-          "system": "http://unitsofmeasure.org",
-          "code": "/h"
-        }
-      }
-    },
-    {
-      "fullUrl": "Encounter/maya-sleep-visit",
+      "fullUrl": "Encounter/sam-sleep-visit",
       "resource": {
         "resourceType": "Encounter",
-        "id": "maya-sleep-visit",
+        "id": "sam-sleep-visit",
         "meta": {
           "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:51.572+00:00"
+          "lastUpdated": "2026-12-19T15:02:50.481+00:00",
+          "source": "https://github.com/pushkarc20/care-journey/clinic-ehr"
         },
         "status": "finished",
         "class": {
@@ -169,21 +133,22 @@
           "code": "AMB"
         },
         "subject": {
-          "reference": "Patient/maya-rao"
+          "reference": "Patient/sam-okafor"
         },
         "period": {
-          "start": "2026-07-31T09:30:00Z"
+          "start": "2026-08-01T09:30:00Z"
         }
       }
     },
     {
-      "fullUrl": "Condition/maya-breast-cancer",
+      "fullUrl": "Condition/sam-cancer",
       "resource": {
         "resourceType": "Condition",
-        "id": "maya-breast-cancer",
+        "id": "sam-cancer",
         "meta": {
           "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:51.572+00:00"
+          "lastUpdated": "2026-12-19T15:02:50.481+00:00",
+          "source": "https://github.com/pushkarc20/care-journey/clinic-ehr"
         },
         "clinicalStatus": {
           "coding": [
@@ -215,86 +180,25 @@
           "coding": [
             {
               "system": "http://hl7.org/fhir/sid/icd-10-cm",
-              "code": "C50.911"
+              "code": "C32.9"
             }
           ]
         },
         "subject": {
-          "reference": "Patient/maya-rao"
+          "reference": "Patient/sam-okafor"
         },
-        "onsetDateTime": "2026-09-29"
+        "onsetDateTime": "2026-09-30"
       }
     },
     {
-      "fullUrl": "CarePlan/maya-ac-cycle-1",
+      "fullUrl": "CarePlan/sam-plan-1",
       "resource": {
         "resourceType": "CarePlan",
-        "id": "maya-ac-cycle-1",
+        "id": "sam-plan-1",
         "meta": {
           "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:51.572+00:00"
-        },
-        "status": "completed",
-        "intent": "plan",
-        "category": [
-          {
-            "coding": [
-              {
-                "system": "http://snomed.info/sct",
-                "code": "367336001"
-              }
-            ]
-          }
-        ],
-        "title": "AC chemotherapy, cycle 1",
-        "subject": {
-          "reference": "Patient/maya-rao"
-        },
-        "period": {
-          "start": "2026-10-28",
-          "end": "2026-11-17"
-        }
-      }
-    },
-    {
-      "fullUrl": "CarePlan/maya-ac-cycle-2",
-      "resource": {
-        "resourceType": "CarePlan",
-        "id": "maya-ac-cycle-2",
-        "meta": {
-          "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:51.572+00:00"
-        },
-        "status": "completed",
-        "intent": "plan",
-        "category": [
-          {
-            "coding": [
-              {
-                "system": "http://snomed.info/sct",
-                "code": "367336001"
-              }
-            ]
-          }
-        ],
-        "title": "AC chemotherapy, cycle 2",
-        "subject": {
-          "reference": "Patient/maya-rao"
-        },
-        "period": {
-          "start": "2026-11-18",
-          "end": "2026-12-08"
-        }
-      }
-    },
-    {
-      "fullUrl": "CarePlan/maya-ac-cycle-3",
-      "resource": {
-        "resourceType": "CarePlan",
-        "id": "maya-ac-cycle-3",
-        "meta": {
-          "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:51.572+00:00"
+          "lastUpdated": "2026-12-19T15:02:50.481+00:00",
+          "source": "https://github.com/pushkarc20/care-journey/clinic-ehr"
         },
         "status": "active",
         "intent": "plan",
@@ -303,29 +207,30 @@
             "coding": [
               {
                 "system": "http://snomed.info/sct",
-                "code": "367336001"
+                "code": "108290001"
               }
             ]
           }
         ],
-        "title": "AC chemotherapy, cycle 3",
+        "title": "Radiotherapy to the larynx, 6 weeks",
         "subject": {
-          "reference": "Patient/maya-rao"
+          "reference": "Patient/sam-okafor"
         },
         "period": {
-          "start": "2026-12-09",
-          "end": "2026-12-29"
+          "start": "2026-12-01",
+          "end": "2027-01-11"
         }
       }
     },
     {
-      "fullUrl": "QuestionnaireResponse/maya-cpap-prior-auth",
+      "fullUrl": "QuestionnaireResponse/sam-cpap-prior-auth",
       "resource": {
         "resourceType": "QuestionnaireResponse",
-        "id": "maya-cpap-prior-auth",
+        "id": "sam-cpap-prior-auth",
         "meta": {
           "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:52.080+00:00",
+          "lastUpdated": "2026-12-19T15:02:50.678+00:00",
+          "source": "https://github.com/pushkarc20/pa-requirements-checker",
           "tag": [
             {
               "system": "https://github.com/pushkarc20/pa-requirements-checker/data-origin",
@@ -336,9 +241,9 @@
         "questionnaire": "https://github.com/pushkarc20/pa-requirements-checker/Questionnaire/shp-pa-cpap-001|0.1.0",
         "status": "in-progress",
         "subject": {
-          "reference": "Patient/maya-rao"
+          "reference": "Patient/sam-okafor"
         },
-        "authored": "2026-08-05",
+        "authored": "2026-08-06",
         "item": [
           {
             "linkId": "C1",
@@ -382,23 +287,7 @@
           },
           {
             "linkId": "C3",
-            "text": "Obstructive apnea-hypopnea index from the most recent diagnostic sleep study in the past 365 days (events per hour).",
-            "answer": [
-              {
-                "extension": [
-                  {
-                    "url": "http://hl7.org/fhir/us/davinci-dtr/StructureDefinition/information-origin",
-                    "extension": [
-                      {
-                        "url": "source",
-                        "valueCode": "auto-client"
-                      }
-                    ]
-                  }
-                ],
-                "valueDecimal": 24
-              }
-            ]
+            "text": "Obstructive apnea-hypopnea index from the most recent diagnostic sleep study in the past 365 days (events per hour)."
           },
           {
             "linkId": "C4",
@@ -416,7 +305,7 @@
                     ]
                   }
                 ],
-                "valueDate": "2026-07-31"
+                "valueDate": "2026-08-01"
               }
             ]
           },
@@ -448,18 +337,19 @@
       }
     },
     {
-      "fullUrl": "QuestionnaireResponse/caresignal-qr-7",
+      "fullUrl": "QuestionnaireResponse/caresignal-qr-17",
       "resource": {
         "resourceType": "QuestionnaireResponse",
-        "id": "caresignal-qr-7",
+        "id": "caresignal-qr-17",
         "meta": {
           "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:52.174+00:00"
+          "lastUpdated": "2026-12-19T15:02:50.730+00:00",
+          "source": "https://github.com/pushkarc20/caresignal"
         },
         "extension": [
           {
             "url": "https://github.com/pushkarc20/caresignal/triage-level",
-            "valueCode": "red"
+            "valueCode": "amber"
           },
           {
             "url": "https://github.com/pushkarc20/caresignal/rules-version",
@@ -469,9 +359,9 @@
         "questionnaire": "https://github.com/pushkarc20/caresignal/Questionnaire/symptom-checkin|1.0",
         "status": "completed",
         "subject": {
-          "reference": "Patient/maya-rao"
+          "reference": "Patient/sam-okafor"
         },
-        "authored": "2026-12-18T07:49:52+00:00",
+        "authored": "2026-12-19T15:02:50+00:00",
         "item": [
           {
             "linkId": "fever",
@@ -479,23 +369,10 @@
             "answer": [
               {
                 "valueQuantity": {
-                  "value": 38.4,
+                  "value": 38.2,
                   "unit": "\u00b0C",
                   "system": "http://unitsofmeasure.org",
                   "code": "Cel"
-                }
-              }
-            ]
-          },
-          {
-            "linkId": "fatigue",
-            "text": "Tiredness: How does it affect your day?",
-            "answer": [
-              {
-                "valueCoding": {
-                  "system": "https://github.com/pushkarc20/caresignal/answers/fatigue",
-                  "code": "1",
-                  "display": "It limits my daily activities"
                 }
               }
             ]
@@ -504,55 +381,57 @@
       }
     },
     {
-      "fullUrl": "Task/caresignal-task-7",
+      "fullUrl": "Task/caresignal-task-17",
       "resource": {
         "resourceType": "Task",
-        "id": "caresignal-task-7",
+        "id": "caresignal-task-17",
         "meta": {
           "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:52.174+00:00"
+          "lastUpdated": "2026-12-19T15:02:50.730+00:00",
+          "source": "https://github.com/pushkarc20/caresignal"
         },
         "status": "requested",
         "intent": "order",
-        "priority": "stat",
+        "priority": "urgent",
         "code": {
-          "text": "CareSignal red report: nurse review"
+          "text": "CareSignal amber report: nurse review"
         },
-        "description": "Fever 38.4 \u00b0C on chemo day 10: possible neutropenic fever; Tiredness: It limits my daily activities",
+        "description": "Fever 38.2 \u00b0C during radiotherapy",
         "focus": {
-          "reference": "QuestionnaireResponse/caresignal-qr-7"
+          "reference": "QuestionnaireResponse/caresignal-qr-17"
         },
         "for": {
-          "reference": "Patient/maya-rao"
+          "reference": "Patient/sam-okafor"
         },
-        "authoredOn": "2026-12-18T07:49:52+00:00",
+        "authoredOn": "2026-12-19T15:02:50+00:00",
         "restriction": {
           "period": {
-            "end": "2026-12-18T08:49:52+00:00"
+            "end": "2026-12-19T23:02:50+00:00"
           }
         }
       }
     },
     {
-      "fullUrl": "Encounter/maya-er-visit",
+      "fullUrl": "Encounter/sam-visit",
       "resource": {
         "resourceType": "Encounter",
-        "id": "maya-er-visit",
+        "id": "sam-visit",
         "meta": {
           "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:52.199+00:00"
+          "lastUpdated": "2026-12-19T15:02:50.751+00:00",
+          "source": "https://github.com/pushkarc20/care-journey/clinic-ehr"
         },
         "status": "finished",
         "class": {
           "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
-          "code": "EMER"
+          "code": "AMB"
         },
         "subject": {
-          "reference": "Patient/maya-rao"
+          "reference": "Patient/sam-okafor"
         },
         "period": {
-          "start": "2026-12-18T11:40:00Z",
-          "end": "2026-12-18T16:10:00Z"
+          "start": "2026-12-19T15:20:00Z",
+          "end": "2026-12-19T16:05:00Z"
         },
         "reasonCode": [
           {
@@ -567,13 +446,14 @@
       }
     },
     {
-      "fullUrl": "ExplanationOfBenefit/maya-er-eob",
+      "fullUrl": "ExplanationOfBenefit/sam-eob",
       "resource": {
         "resourceType": "ExplanationOfBenefit",
-        "id": "maya-er-eob",
+        "id": "sam-eob",
         "meta": {
           "versionId": "1",
-          "lastUpdated": "2026-12-18T07:49:52.199+00:00",
+          "lastUpdated": "2026-12-19T15:02:50.767+00:00",
+          "source": "https://github.com/pushkarc20/care-journey/health-plan",
           "profile": [
             "http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Professional-NonClinician|2.2.1"
           ]
@@ -589,7 +469,7 @@
               ]
             },
             "system": "https://github.com/pushkarc20/care-journey/claim",
-            "value": "SYN-MAYA-ER-0001"
+            "value": "SYN-SAM-UC-0001"
           }
         ],
         "status": "active",
@@ -603,25 +483,25 @@
         },
         "use": "claim",
         "patient": {
-          "reference": "Patient/maya-rao"
+          "reference": "Patient/sam-okafor"
         },
         "billablePeriod": {
-          "start": "2026-12-18",
-          "end": "2026-12-18"
+          "start": "2026-12-19",
+          "end": "2026-12-19"
         },
-        "created": "2026-12-18",
+        "created": "2026-12-19",
         "insurer": {
           "display": "Synthetic Health Plan"
         },
         "provider": {
-          "display": "Synthetic Emergency Physicians"
+          "display": "Synthetic Urgent Care"
         },
         "outcome": "complete",
         "insurance": [
           {
             "focal": true,
             "coverage": {
-              "reference": "Coverage/maya-coverage"
+              "reference": "Coverage/sam-coverage"
             }
           }
         ],
@@ -632,11 +512,11 @@
               "coding": [
                 {
                   "system": "http://www.ama-assn.org/go/cpt",
-                  "code": "99284"
+                  "code": "99214"
                 }
               ]
             },
-            "servicedDate": "2026-12-18",
+            "servicedDate": "2026-12-19",
             "adjudication": [
               {
                 "category": {
@@ -648,7 +528,7 @@
                   ]
                 },
                 "amount": {
-                  "value": 950.0,
+                  "value": 260.0,
                   "currency": "USD"
                 }
               },
@@ -662,7 +542,7 @@
                   ]
                 },
                 "amount": {
-                  "value": 600.0,
+                  "value": 165.0,
                   "currency": "USD"
                 }
               },
@@ -676,7 +556,7 @@
                   ]
                 },
                 "amount": {
-                  "value": 0.0,
+                  "value": 150.0,
                   "currency": "USD"
                 }
               },
@@ -690,7 +570,7 @@
                   ]
                 },
                 "amount": {
-                  "value": 120.0,
+                  "value": 3.0,
                   "currency": "USD"
                 }
               },
@@ -704,7 +584,7 @@
                   ]
                 },
                 "amount": {
-                  "value": 480.0,
+                  "value": 12.0,
                   "currency": "USD"
                 }
               }
@@ -720,7 +600,7 @@
                 }
               ]
             },
-            "servicedDate": "2026-12-18",
+            "servicedDate": "2026-12-19",
             "adjudication": [
               {
                 "category": {
@@ -800,11 +680,11 @@
               "coding": [
                 {
                   "system": "http://www.ama-assn.org/go/cpt",
-                  "code": "87040"
+                  "code": "71046"
                 }
               ]
             },
-            "servicedDate": "2026-12-18",
+            "servicedDate": "2026-12-19",
             "adjudication": [
               {
                 "category": {
@@ -816,7 +696,7 @@
                   ]
                 },
                 "amount": {
-                  "value": 120.0,
+                  "value": 190.0,
                   "currency": "USD"
                 }
               },
@@ -830,7 +710,7 @@
                   ]
                 },
                 "amount": {
-                  "value": 45.0,
+                  "value": 190.0,
                   "currency": "USD"
                 }
               },
@@ -858,76 +738,6 @@
                   ]
                 },
                 "amount": {
-                  "value": 9.0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "category": {
-                  "coding": [
-                    {
-                      "system": "http://terminology.hl7.org/CodeSystem/adjudication",
-                      "code": "benefit"
-                    }
-                  ]
-                },
-                "amount": {
-                  "value": 36.0,
-                  "currency": "USD"
-                }
-              }
-            ]
-          },
-          {
-            "sequence": 4,
-            "productOrService": {
-              "coding": [
-                {
-                  "system": "http://www.ama-assn.org/go/cpt",
-                  "code": "87040"
-                }
-              ]
-            },
-            "servicedDate": "2026-12-18",
-            "adjudication": [
-              {
-                "category": {
-                  "coding": [
-                    {
-                      "system": "http://terminology.hl7.org/CodeSystem/adjudication",
-                      "code": "submitted"
-                    }
-                  ]
-                },
-                "amount": {
-                  "value": 120.0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "category": {
-                  "coding": [
-                    {
-                      "system": "http://terminology.hl7.org/CodeSystem/adjudication",
-                      "code": "eligible"
-                    }
-                  ]
-                },
-                "amount": {
-                  "value": 45.0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "category": {
-                  "coding": [
-                    {
-                      "system": "http://terminology.hl7.org/CodeSystem/adjudication",
-                      "code": "deductible"
-                    }
-                  ]
-                },
-                "amount": {
                   "value": 0.0,
                   "currency": "USD"
                 }
@@ -937,12 +747,12 @@
                   "coding": [
                     {
                       "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBAdjudication",
-                      "code": "coinsurance"
+                      "code": "noncovered"
                     }
                   ]
                 },
                 "amount": {
-                  "value": 9.0,
+                  "value": 190.0,
                   "currency": "USD"
                 }
               },
@@ -956,7 +766,7 @@
                   ]
                 },
                 "amount": {
-                  "value": 36.0,
+                  "value": 0.0,
                   "currency": "USD"
                 }
               }
@@ -974,7 +784,7 @@
               ]
             },
             "amount": {
-              "value": 1270.0,
+              "value": 530.0,
               "currency": "USD"
             }
           },
@@ -988,7 +798,7 @@
               ]
             },
             "amount": {
-              "value": 725.0,
+              "value": 390.0,
               "currency": "USD"
             }
           },
@@ -1002,7 +812,7 @@
               ]
             },
             "amount": {
-              "value": 0.0,
+              "value": 150.0,
               "currency": "USD"
             }
           },
@@ -1016,7 +826,21 @@
               ]
             },
             "amount": {
-              "value": 145.0,
+              "value": 10.0,
+              "currency": "USD"
+            }
+          },
+          {
+            "category": {
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBAdjudication",
+                  "code": "noncovered"
+                }
+              ]
+            },
+            "amount": {
+              "value": 190.0,
               "currency": "USD"
             }
           },
@@ -1030,7 +854,7 @@
               ]
             },
             "amount": {
-              "value": 580.0,
+              "value": 40.0,
               "currency": "USD"
             }
           },
@@ -1044,7 +868,7 @@
               ]
             },
             "amount": {
-              "value": 145.0,
+              "value": 350.0,
               "currency": "USD"
             }
           }

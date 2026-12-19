@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Maya's care journey</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Maya&#x27;s care journey</title>
 <style>
 :root{color-scheme:light dark;--ink:light-dark(#151a30,#eef0f7);--mute:light-dark(#5a6078,#a7adc4);
 --bg:light-dark(#fff,#0f1428);--card:light-dark(#f6f7fb,#171d38);--line:light-dark(#e3e5ee,#2a3150);
@@ -14,30 +14,32 @@ h1{margin:0 0 8px;font-size:clamp(28px,4vw,40px)}h2{margin:36px 0 10px}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--mute)}
 .pill{display:inline-block;border-radius:99px;padding:2px 10px;font-weight:700;font-size:13px;color:#fff}
-.red{background:var(--red)}.met{color:var(--grn);font-weight:600}.att{color:var(--amb);font-weight:600}
+.red{background:var(--red)}.amber{background:var(--amb)}.green{background:var(--grn)}
+.tl td:first-child{white-space:nowrap}.who{font-size:13px;font-weight:600;color:var(--mute)}
+.cmp td,.cmp th{width:43%}.cmp td:first-child,.cmp th:first-child{width:14%}a{color:inherit}.met{color:var(--grn);font-weight:600}.att{color:var(--amb);font-weight:600}
 pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
 code{font-size:14px}.wb{font-size:14px;color:var(--mute)}
 </style></head><body>
-<header><h1>Maya's care journey</h1>
-<p>One fictional patient, one shared FHIR record, three separate apps. Run on 2026-12-18. Record held in: FHIR server at http://localhost:8080/fhir.</p></header>
+<header><h1>Maya&#x27;s care journey</h1>
+<p>One fictional patient, one shared FHIR record, three separate apps. Run on 2026-12-19. Record held in: FHIR server at http://localhost:8080/fhir.</p></header>
 <main>
-<h2>1. Getting her CPAP approved</h2>
+<h2>1. Prior authorization for her CPAP</h2>
 <div class="step"><div class="app">Prior-auth checker · reads the record</div>
-<p>SHP-PA-CPAP-001 v0.1.1, as of 2026-08-05. <b>1 item needs attention before this request is submitted.</b></p>
+<p>SHP-PA-CPAP-001 v0.1.1, as of 2026-08-06. <b>1 item needs attention before this request is submitted.</b></p>
 <table><thead><tr><th>Item</th><th>Status</th><th>Requirement</th></tr></thead><tbody><tr><td>C1</td><td class="met">Met</td><td>Active coverage with Synthetic Health Plan on the as-of date.</td></tr><tr><td>C2</td><td class="met">Met</td><td>An active, confirmed diagnosis of obstructive sleep apnea (ICD-10-CM G47.33).</td></tr><tr><td>C3</td><td class="met">Met</td><td>An obstructive apnea-hypopnea index of at least 15 events per hour from a diagnostic sleep study in the past 365 days.</td></tr><tr><td>C4</td><td class="met">Met</td><td>An in-person ambulatory evaluation in the past 180 days.</td></tr><tr><td>C5</td><td class="met">Met</td><td>The patient is 18 or older on the as-of date.</td></tr><tr><td>C6</td><td class="att">Attestation required</td><td>Clinician attestation that CPAP instruction was given and a follow-up visit to assess benefit is planned.</td></tr></tbody></table>
 <p class="wb">Written back: <code>QuestionnaireResponse/maya-cpap-prior-auth</code></p></div>
 
-<h2>2. A fever on chemotherapy day 10</h2>
+<h2>2. A fever on chemotherapy, day 10</h2>
 <div class="step"><div class="app">CareSignal · imports from the record, writes back</div>
-<p>Maya R., 58, Breast cancer, AC chemotherapy, cycle 3. The cycle day comes from her CarePlan, not from her.</p>
-<p>She checks in from home. <span class="pill red">RED</span> (rules v1.0.0)</p>
+<p>Maya R., 58, Breast cancer, AC chemotherapy, cycle 3. The treatment day comes from the CarePlan, not from Maya.</p>
+<p>Maya checks in from home. <span class="pill red">RED</span> (rules v1.0.0)</p>
 <ul><li>Fever 38.4 °C on chemo day 10: possible neutropenic fever</li><li>Tiredness: It limits my daily activities</li></ul>
-<p>A nurse must call by 2026-12-18T08:49:52+00:00.</p>
-<p class="wb">Written back: <code>QuestionnaireResponse/caresignal-qr-7</code>, <code>Task/caresignal-task-7</code></p></div>
+<p>A nurse must call by 2026-12-19T16:02:48+00:00.</p>
+<p class="wb">Written back: <code>QuestionnaireResponse/caresignal-qr-16</code>, <code>Task/caresignal-task-16</code></p></div>
 
 <h2>3. The bill for the emergency visit</h2>
 <div class="step"><div class="app">EOB Explainer · reads the EOB from the record</div>
-<p>The emergency encounter and the plan's EOB (4 lines) join the record. The explainer runs in its built-in mode, so nothing leaves the machine.</p>
+<p>The emergency visit and the plan's EOB (4 lines) join the record. The explainer runs in its built-in mode, so nothing leaves the machine.</p>
 <pre>WHAT HAPPENED
 This is a summary of one professional claim with 4 line items. The provider listed is Synthetic Emergency Physicians. In short: the plan reports a payment of $580.00, and the EOB says you owe $145.00.
 
@@ -52,7 +54,7 @@ THE MONEY
       The amount the plan reports as your responsibility.
 
 WORTH ASKING ABOUT
-  - Service code 87040 on Dec 18, 2026 appears 2 times at $120.00 each, after any reversals are netted out (line items 3, 4).
+  - Service code 87040 on Dec 19, 2026 appears 2 times at $120.00 each, after any reversals are netted out (line items 3, 4).
       Question to ask: Can you tell me whether these were separate services or a repeated entry, and how each line was processed?
 
 NEXT STEPS
@@ -60,7 +62,12 @@ If anything is unclear, contact your insurer or the provider&#x27;s billing offi
 
 This explanation was generated from the data in your EOB. It is not medical, legal, or billing advice, and it does not say whether any bill is accurate. For questions about your bill, contact your insurer or the provider&#x27;s billing office.</pre></div>
 
+<h2>Who wrote what to the record, and when</h2>
+<p class="wb">Built from the final record alone: each resource's own date and its <code>meta.source</code>.</p>
+<table class="tl"><thead><tr><th>Date</th><th>Day</th><th>What</th><th>Written by</th></tr></thead><tbody><tr><td>2025-11-14</td><td>-400</td><td>Coverage with Synthetic Health Plan starts</td><td class="who">Clinic EHR (synthetic history)</td></tr><tr><td>2026-07-22</td><td>-150</td><td>Diagnosis recorded: ICD-10-CM G47.33</td><td class="who">Clinic EHR (synthetic history)</td></tr><tr><td>2026-07-22</td><td>-150</td><td>Sleep study: AHI 24 events/h</td><td class="who">Clinic EHR (synthetic history)</td></tr><tr><td>2026-08-01</td><td>-140</td><td>Clinic visit</td><td class="who">Clinic EHR (synthetic history)</td></tr><tr><td>2026-08-06</td><td>-135</td><td>Prior-auth questionnaire pre-filled from the record</td><td class="who">Prior-auth checker</td></tr><tr><td>2026-09-30</td><td>-80</td><td>Diagnosis recorded: ICD-10-CM C50.911</td><td class="who">Clinic EHR (synthetic history)</td></tr><tr><td>2026-10-29</td><td>-51</td><td>AC chemotherapy, cycle 1 starts (completed)</td><td class="who">Clinic EHR (synthetic history)</td></tr><tr><td>2026-11-19</td><td>-30</td><td>AC chemotherapy, cycle 2 starts (completed)</td><td class="who">Clinic EHR (synthetic history)</td></tr><tr><td>2026-12-10</td><td>-9</td><td>AC chemotherapy, cycle 3 starts (active)</td><td class="who">Clinic EHR (synthetic history)</td></tr><tr><td>2026-12-19</td><td>today</td><td>Symptom check-in, graded RED</td><td class="who">CareSignal</td></tr><tr><td>2026-12-19</td><td>today</td><td>Nurse call-back task, priority stat</td><td class="who">CareSignal</td></tr><tr><td>2026-12-19</td><td>today</td><td>Emergency visit for fever (R50.9)</td><td class="who">Clinic EHR (synthetic history)</td></tr><tr><td>2026-12-19</td><td>today</td><td>Plan&#x27;s EOB: 4 lines, $145.00 owed</td><td class="who">Health plan (synthetic claim)</td></tr></tbody></table>
+
 <h2>The shared record at the end</h2>
 <table><thead><tr><th>Resource</th><th>Count</th></tr></thead><tbody><tr><td>CarePlan</td><td>3</td></tr><tr><td>Condition</td><td>2</td></tr><tr><td>Coverage</td><td>1</td></tr><tr><td>Encounter</td><td>2</td></tr><tr><td>ExplanationOfBenefit</td><td>1</td></tr><tr><td>Observation</td><td>1</td></tr><tr><td>Patient</td><td>1</td></tr><tr><td>QuestionnaireResponse</td><td>2</td></tr><tr><td>Task</td><td>1</td></tr></tbody></table>
+<table><thead><tr><th>Written by</th><th>Resources</th></tr></thead><tbody><tr><td>Clinic EHR (synthetic history)</td><td>10</td></tr><tr><td>CareSignal</td><td>2</td></tr><tr><td>Prior-auth checker</td><td>1</td></tr><tr><td>Health plan (synthetic claim)</td><td>1</td></tr></tbody></table>
 <p class="wb">Every patient, value and organisation here is fictional. Not medical, billing or legal advice.</p>
 </main></body></html>

@@ -1,8 +1,18 @@
 {
-  "today": "2026-12-18",
-  "store": "FHIR server at http://localhost:8080/fhir",
+  "today": "2026-12-19",
+  "store": "in memory (no FHIR server)",
+  "patient": {
+    "key": "maya",
+    "name": "Maya Rao",
+    "given": "Maya",
+    "story": {
+      "treatment": "chemotherapy",
+      "visit": "emergency visit",
+      "pa": "Prior authorization for her CPAP"
+    }
+  },
   "prior_auth": {
-    "as_of": "2026-08-05",
+    "as_of": "2026-08-06",
     "policy": "SHP-PA-CPAP-001 v0.1.1",
     "headline": "1 item needs attention before this request is submitted.",
     "items": [
@@ -80,19 +90,21 @@
       "Fever 38.4 \u00b0C on chemo day 10: possible neutropenic fever",
       "Tiredness: It limits my daily activities"
     ],
-    "respond_by": "2026-12-18T08:49:52+00:00",
+    "respond_by": "2026-12-19T16:00:38+00:00",
     "rules_version": "1.0.0",
-    "report_id": 7,
+    "report_id": 12,
     "written_back": [
-      "QuestionnaireResponse/caresignal-qr-7",
-      "Task/caresignal-task-7"
+      "QuestionnaireResponse/caresignal-qr-12",
+      "Task/caresignal-task-12"
     ],
     "caresignal": "http://localhost:8765"
   },
   "claim": {
-    "eob": "ExplanationOfBenefit/maya-er-eob",
-    "explanation": "WHAT HAPPENED\nThis is a summary of one professional claim with 4 line items. The provider listed is Synthetic Emergency Physicians. In short: the plan reports a payment of $580.00, and the EOB says you owe $145.00.\n\nTHE MONEY\n  Billed by the provider: $1,270.00\n      The amount the provider charged.\n  Allowed amount: $725.00\n      The amount the plan treats as eligible for payment.\n  Paid by your plan: $580.00\n      The payment the plan reports.\n  Your responsibility: $145.00\n      The amount the plan reports as your responsibility.\n\nWORTH ASKING ABOUT\n  - Service code 87040 on Dec 18, 2026 appears 2 times at $120.00 each, after any reversals are netted out (line items 3, 4).\n      Question to ask: Can you tell me whether these were separate services or a repeated entry, and how each line was processed?\n\nNEXT STEPS\nIf anything is unclear, contact your insurer or the provider's billing office and ask about the items above.\n\nThis explanation was generated from the data in your EOB. It is not medical, legal, or billing advice, and it does not say whether any bill is accurate. For questions about your bill, contact your insurer or the provider's billing office.",
-    "lines": 4
+    "eob": "ExplanationOfBenefit/maya-eob",
+    "explanation": "WHAT HAPPENED\nThis is a summary of one professional claim with 4 line items. The provider listed is Synthetic Emergency Physicians. In short: the plan reports a payment of $580.00, and the EOB says you owe $145.00.\n\nTHE MONEY\n  Billed by the provider: $1,270.00\n      The amount the provider charged.\n  Allowed amount: $725.00\n      The amount the plan treats as eligible for payment.\n  Paid by your plan: $580.00\n      The payment the plan reports.\n  Your responsibility: $145.00\n      The amount the plan reports as your responsibility.\n\nWORTH ASKING ABOUT\n  - Service code 87040 on Dec 19, 2026 appears 2 times at $120.00 each, after any reversals are netted out (line items 3, 4).\n      Question to ask: Can you tell me whether these were separate services or a repeated entry, and how each line was processed?\n\nNEXT STEPS\nIf anything is unclear, contact your insurer or the provider's billing office and ask about the items above.\n\nThis explanation was generated from the data in your EOB. It is not medical, legal, or billing advice, and it does not say whether any bill is accurate. For questions about your bill, contact your insurer or the provider's billing office.",
+    "lines": 4,
+    "visit": "emergency visit",
+    "owed": 145.0
   },
   "record": {
     "CarePlan": 3,
@@ -104,5 +116,117 @@
     "Patient": 1,
     "QuestionnaireResponse": 2,
     "Task": 1
+  },
+  "timeline": [
+    {
+      "date": "2025-11-14",
+      "day": -400,
+      "what": "Coverage with Synthetic Health Plan starts",
+      "ref": "Coverage/maya-coverage",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-07-22",
+      "day": -150,
+      "what": "Diagnosis recorded: ICD-10-CM G47.33",
+      "ref": "Condition/maya-osa",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-07-22",
+      "day": -150,
+      "what": "Sleep study: AHI 24 events/h",
+      "ref": "Observation/maya-ahi",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-08-01",
+      "day": -140,
+      "what": "Clinic visit",
+      "ref": "Encounter/maya-sleep-visit",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-08-06",
+      "day": -135,
+      "what": "Prior-auth questionnaire pre-filled from the record",
+      "ref": "QuestionnaireResponse/maya-cpap-prior-auth",
+      "source": "pa-requirements-checker",
+      "writer": "Prior-auth checker"
+    },
+    {
+      "date": "2026-09-30",
+      "day": -80,
+      "what": "Diagnosis recorded: ICD-10-CM C50.911",
+      "ref": "Condition/maya-cancer",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-10-29",
+      "day": -51,
+      "what": "AC chemotherapy, cycle 1 starts (completed)",
+      "ref": "CarePlan/maya-plan-1",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-11-19",
+      "day": -30,
+      "what": "AC chemotherapy, cycle 2 starts (completed)",
+      "ref": "CarePlan/maya-plan-2",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-12-10",
+      "day": -9,
+      "what": "AC chemotherapy, cycle 3 starts (active)",
+      "ref": "CarePlan/maya-plan-3",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 0,
+      "what": "Symptom check-in, graded RED",
+      "ref": "QuestionnaireResponse/caresignal-qr-12",
+      "source": "caresignal",
+      "writer": "CareSignal"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 0,
+      "what": "Nurse call-back task, priority stat",
+      "ref": "Task/caresignal-task-12",
+      "source": "caresignal",
+      "writer": "CareSignal"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 0,
+      "what": "Emergency visit for fever (R50.9)",
+      "ref": "Encounter/maya-visit",
+      "source": "care-journey/clinic-ehr",
+      "writer": "Clinic EHR (synthetic history)"
+    },
+    {
+      "date": "2026-12-19",
+      "day": 0,
+      "what": "Plan's EOB: 4 lines, $145.00 owed",
+      "ref": "ExplanationOfBenefit/maya-eob",
+      "source": "care-journey/health-plan",
+      "writer": "Health plan (synthetic claim)"
+    }
+  ],
+  "writers": {
+    "Clinic EHR (synthetic history)": 10,
+    "CareSignal": 2,
+    "Prior-auth checker": 1,
+    "Health plan (synthetic claim)": 1
   }
 }

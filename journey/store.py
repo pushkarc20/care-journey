@@ -1,16 +1,20 @@
-"""Where Maya's record lives: a FHIR server (HAPI) or, without one, memory.
+"""Where a patient's record lives: a FHIR server (HAPI) or, without one, memory.
 
-Both stores offer the same three operations, so the journey reads and writes
-the record the same way in either mode. Standard library only.
+Both stores offer the same operations, so the journey reads and writes the
+record the same way in either mode. Every write names the app that made it in
+`meta.source`, so the record itself shows who wrote what. Standard library only.
 """
 from __future__ import annotations
 
+import copy
 import json
 import time
 import urllib.error
 import urllib.request
 
 from .record import PATIENT_ID, SYNTHETIC_TAG
+
+SOURCE_ROOT = "https://github.com/pushkarc20/"
 
 FHIR_JSON = "application/fhir+json"
 
@@ -40,16 +44,33 @@ def wait_for(url: str, what: str, seconds: int = 300) -> None:
             time.sleep(3)
 
 
+def stamp(resources: list[dict], source: str) -> list[dict]:
+    """Copies of the resources with meta.source set to the app that wrote them."""
+    out = []
+    for r in resources:
+        r = copy.deepcopy(r)
+        r.setdefault("meta", {})["source"] = SOURCE_ROOT + source
+        out.append(r)
+    return out
+
+
+def source_of(resource: dict) -> str:
+    """The writer's short name, such as "caresignal". A FHIR server may add "#request-id"; it is dropped."""
+    src = ((resource.get("meta") or {}).get("source") or "").split("#")[0]
+    return src[len(SOURCE_ROOT):] if src.startswith(SOURCE_ROOT) else (src or "unknown")
+
+
 class MemoryStore:
     """The record as a dict of resources, for runs without a FHIR server."""
 
     name = "in memory (no FHIR server)"
 
-    def __init__(self) -> None:
+    def __init__(self, patient_id: str = PATIENT_ID) -> None:
+        self.patient_id = patient_id
         self._res: dict[str, dict] = {}
 
-    def put(self, resources: list[dict]) -> None:
-        for r in resources:
+    def put(self, resources: list[dict], source: str) -> None:
+        for r in stamp(resources, source):
             self._res[f"{r['resourceType']}/{r['id']}"] = r
 
     def record(self) -> dict:
@@ -59,18 +80,19 @@ class MemoryStore:
 class FhirStore:
     """The record on a FHIR R4 server, written by transaction and read with Patient/$everything."""
 
-    def __init__(self, base: str) -> None:
+    def __init__(self, base: str, patient_id: str = PATIENT_ID) -> None:
         self.base = base.rstrip("/")
+        self.patient_id = patient_id
         self.name = f"FHIR server at {self.base}"
 
-    def put(self, resources: list[dict]) -> None:
+    def put(self, resources: list[dict], source: str) -> None:
         tx = {"resourceType": "Bundle", "type": "transaction", "entry": [
             {"resource": r, "request": {"method": "PUT", "url": f"{r['resourceType']}/{r['id']}"}}
-            for r in resources]}
+            for r in stamp(resources, source)]}
         http("POST", self.base, tx)
 
     def record(self) -> dict:
-        found, url = [], f"{self.base}/Patient/{PATIENT_ID}/$everything?_count=200"
+        found, url = [], f"{self.base}/Patient/{self.patient_id}/$everything?_count=200"
         while url:
             page = http("GET", url)
             found += [e["resource"] for e in page.get("entry") or []]
